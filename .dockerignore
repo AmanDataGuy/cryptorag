@@ -1,0 +1,11 @@
+.venv
+.env
+keys
+papers
+data
+teaching
+__pycache__
+.pytest_cache
+.agents
+.claude
+docs

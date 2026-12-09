@@ -1,0 +1,10 @@
+# secrets: Groq keys and CP-ABE master/agent keys
+.env
+keys/
+# local planning notes
+docs/BUILD_PLAN.md
+# caches
+__pycache__/
+.pytest_cache/
+.venv/
+.claude/settings.local.json

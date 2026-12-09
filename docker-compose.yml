@@ -1,0 +1,32 @@
+# Two services: Postgres with pgvector (stores only ciphertexts + embeddings) and the CryptoRAG app.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: cryptorag
+      POSTGRES_DB: cryptorag
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    user: "1000:1000"  # files it writes (keys/, bench/) belong to you, not root
+    mem_limit: 3g      # a runaway job gets stopped instead of freezing the whole machine (load peaks ~1.5 GB)
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://postgres:cryptorag@db/cryptorag
+      HOME: /tmp
+    volumes:
+      - .:/app
+    ports:
+      - "8501:8501"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,7 @@
+charm-crypto-framework==0.62
+psycopg[binary]
+pgvector
+fastembed
+groq
+streamlit
+pytest

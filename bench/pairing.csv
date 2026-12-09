@@ -1,0 +1,4 @@
+curve,pairing_ms,security_bits
+SS512,0.46435700005531544,about 80 (the curve the BSW07 toolkit used)
+MNT224,2.5905054999384447,about 100 or less
+BN254,14.932962999864685,about 100 (ours)
